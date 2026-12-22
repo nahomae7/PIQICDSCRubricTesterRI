@@ -1,0 +1,228 @@
+{
+  "name": "DIA_Basic_VA_Lab",
+  "mnemonic": "Basic_VA_Lab",
+  "description": "VA Lab",
+  "version": null,
+  "authorityName": "DIA",
+  "model": {
+    "name": "Patient Clinical Model 1.0",
+    "mnemonic": "PAT_CLINICAL_V1",
+    "version": 1
+  },
+  "source": {
+    "name": "PIQI Alliance",
+    "mnemonic": "PIQI.ALLIANCE"
+  },
+  "criteria": [
+    {
+      "sequence": 1,
+      "description": "",
+      "entity": "LAB_TEST",
+      "samMnemonic": "CONCEPT_ISACTIVE",
+      "samNameOverride": "LOINC Code Active",
+      "failureNameOverride": "Inactive LOINC Code",
+      "conditionalSam": null,
+      "scoringEffect": "Informational",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 2,
+      "description": "",
+      "entity": "LAB_TEST",
+      "samMnemonic": "CONCEPT_ISVALIDMEMBER",
+      "samNameOverride": "Lab Test is LOINC",
+      "failureNameOverride": "Lab Test not LOINC",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": true,
+      "samParameters": [
+        {
+          "samParameterMnemonic": "CODE_SYSTEM_CSV",
+          "parameterValue": "REGEN_LOINC",
+          "parameterValueTypeName": "Code System",
+          "parameterName": "Code System CSV"
+        }
+      ],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 3,
+      "description": "",
+      "entity": "LAB_RESUOM",
+      "samMnemonic": "ATTR_INEXTERNALLIST",
+      "samNameOverride": "Result Unit is UCUM",
+      "failureNameOverride": "Result Unit not in UCUM",
+      "conditionalSam": "ATTR_ISPOPULATED",
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [
+        {
+          "samParameterMnemonic": "EXTERNAL_LIST_MNEMONIC",
+          "parameterValue": "UCUM",
+          "parameterValueTypeName": "Content Set",
+          "parameterName": "External List  Mnemonic"
+        }
+      ],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 4,
+      "description": "Checks that the lab peforming site is poopulated",
+      "entity": "LAB_PERFSITE",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "Peforming Site is populated",
+      "failureNameOverride": "Peforming Site is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 5,
+      "description": "Check if ref range has high and low values",
+      "entity": "LAB_REFRNG",
+      "samMnemonic": "RANGEVALUE_ISCOMPLETE",
+      "samNameOverride": "Ref Range has H and L",
+      "failureNameOverride": "Ref Range missing H and/or L",
+      "conditionalSam": "ATTR_ISPOPULATED",
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 6,
+      "description": "Checks if specimen type is populated.",
+      "entity": "LAB_SPECTYPE",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "Specimen Type is populated",
+      "failureNameOverride": "Specimen Type is NOT populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 7,
+      "description": "Checks if Abnormal Flag adheres to standard.",
+      "entity": "LAB_ABFLAG",
+      "samMnemonic": "ATTR_INEXTERNALLIST",
+      "samNameOverride": "Abnormal Flag adheres to standard.",
+      "failureNameOverride": "Abnormal Flag doesn't adhere to standard.",
+      "conditionalSam": "ATTR_ISPOPULATED",
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [
+        {
+          "samParameterMnemonic": "EXTERNAL_LIST_MNEMONIC",
+          "parameterName": "External List  Mnemonic",
+          "parameterValueTypeName": "Content Set",
+          "parameterValue": "AbFlag"
+        }
+      ],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 8,
+      "description": "Checks if QUAL Result Value adheres to standard.",
+      "entity": "LAB_RESVALUE",
+      "samMnemonic": "ATTR_INEXTERNALLIST",
+      "samNameOverride": "Valid QUAL Result Value",
+      "failureNameOverride": "Invalid QUAL Result Value",
+      "conditionalSam": "ATTR_ISPOPULATED",
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [
+        {
+          "samParameterMnemonic": "EXTERNAL_LIST_MNEMONIC",
+          "parameterName": "External List  Mnemonic",
+          "parameterValueTypeName": "Content Set",
+          "parameterValue": "ResVal"
+        }
+      ],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 9,
+      "description": "New criterion description",
+      "entity": "LAB_DEVICEID",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "Device ID is populated",
+      "failureNameOverride": "Device ID is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 10,
+      "description": "",
+      "entity": "LAB_TEST",
+      "samMnemonic": "CONCEPT_HASCODE",
+      "samNameOverride": "LOINC Code is populated",
+      "failureNameOverride": "LOINC Code is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 11,
+      "description": "Checks if QUANT Result Value is numeric.",
+      "entity": "LAB_RESVALUE",
+      "samMnemonic": "ATTR_ISNUMERIC",
+      "samNameOverride": "Valid QUANT Result Value",
+      "failureNameOverride": "Invalid QUANT Result Value",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 12,
+      "description": "Checks if lab result has a test name populated.",
+      "entity": "LAB_TESTNAME",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "Test Name is populated",
+      "failureNameOverride": "Test Name is unpopulated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 13,
+      "description": "Checks if result value is populated.",
+      "entity": "LAB_RESVALUE",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "Result Value is populated",
+      "failureNameOverride": "Result Value is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    }
+  ]
+}

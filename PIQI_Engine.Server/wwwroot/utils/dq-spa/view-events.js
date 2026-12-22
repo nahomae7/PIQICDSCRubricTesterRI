@@ -1,4 +1,4 @@
-import { RESOURCE_REGISTRY, STANDARD_USCDI_V3_CLASSES, activeSessionSources, activeSessionSubmissions, bucket, clamp, esc, pct, setView, store } from './runtime.js';
+import { RESOURCE_REGISTRY, STANDARD_USCDI_V31_CLASSES, activeSessionSources, activeSessionSubmissions, bucket, clamp, esc, pct, setView, store } from './runtime.js';
 import { filteredSources, sourceRankedRows } from './data-model.js';
 import { drawBarChart } from './charts-gauge-bar.js';
 import { modalSection, modalStatRows, modalTable, openModal } from './modal-ui.js';
@@ -231,13 +231,13 @@ export function wireEvaluationsView() {
   document.querySelectorAll('[data-rubric-index]').forEach(function (card) {
     card.addEventListener('click', function () {
       const rubric = window.MOCK_DATA_LAYER.rubrics[Number(card.getAttribute('data-rubric-index'))];
-      openModal({ icon: 'i', title: rubric.name, subtitle: rubric.mnemonic, bodyHtml: modalSection('Standard Details', modalStatRows([{ label: 'Status', value: rubric.status }, { label: 'Pass Threshold', value: pct(rubric.passThreshold) }, { label: 'Data Classes', value: String(rubric.classCount || '-') }, { label: 'Rules', value: String(rubric.ruleCount || '-') }])) + modalSection('Description', '<p>' + esc(rubric.description || 'No description') + '</p>') + modalSection('Covered Data Classes', '<div class="chips">' + STANDARD_USCDI_V3_CLASSES.map(function (className) { return '<span class="badge warn">' + esc(className) + '</span>'; }).join(' ') + '</div>') });
+      openModal({ icon: 'i', title: rubric.name, subtitle: rubric.mnemonic, bodyHtml: modalSection('Standard Details', modalStatRows([{ label: 'Status', value: rubric.status }, { label: 'Pass Threshold', value: pct(rubric.passThreshold) }, { label: 'Data Classes', value: String(rubric.classCount || '-') }, { label: 'Rules', value: String(rubric.ruleCount || '-') }])) + modalSection('Description', '<p>' + esc(rubric.description || 'No description') + '</p>') + modalSection('Covered Data Classes', '<div class="chips">' + STANDARD_USCDI_V31_CLASSES.map(function (className) { return '<span class="badge warn">' + esc(className) + '</span>'; }).join(' ') + '</div>') });
     });
   });
   const btn = document.getElementById('new-eval-btn');
   if (!btn) return;
   btn.addEventListener('click', function () {
-    openModal({ icon: '+', title: 'New Evaluation', subtitle: 'Define a new rubric profile.', bodyHtml: '<section class="card"><div class="form-grid"><div class="form-item"><label>Name</label><input id="new-rubric-name" class="input"></div><div class="form-item"><label>Base Standard</label><select id="new-rubric-base" class="select"><option>USCDI_V3</option><option>USCDI_V2</option><option>HL7_FHIR_R4</option></select></div><div class="form-item"><label>Pass Threshold (%)</label><input id="new-rubric-threshold" class="input" type="number" min="0" max="100" value="70"></div><div class="form-item" style="grid-column:1 / -1"><label>Description</label><textarea id="new-rubric-description" class="textarea" style="min-height:120px"></textarea></div></div><div class="actions"><button class="btn primary" id="create-rubric-btn">Create Rubric</button></div></section>' });
+    openModal({ icon: '+', title: 'New Evaluation', subtitle: 'Define a new rubric profile.', bodyHtml: '<section class="card"><div class="form-grid"><div class="form-item"><label>Name</label><input id="new-rubric-name" class="input"></div><div class="form-item"><label>Base Standard</label><select id="new-rubric-base" class="select"><option>USCDI_V31</option><option>USCDI_V2</option><option>HL7_FHIR_R4</option></select></div><div class="form-item"><label>Pass Threshold (%)</label><input id="new-rubric-threshold" class="input" type="number" min="0" max="100" value="70"></div><div class="form-item" style="grid-column:1 / -1"><label>Description</label><textarea id="new-rubric-description" class="textarea" style="min-height:120px"></textarea></div></div><div class="actions"><button class="btn primary" id="create-rubric-btn">Create Rubric</button></div></section>' });
     const createBtn = document.getElementById('create-rubric-btn');
     if (!createBtn) return;
     createBtn.addEventListener('click', function () {

@@ -43,12 +43,16 @@
             <div class="form-group">
                 <label for="evaluationRubricMnemonic">Evaluation Rubric Mnemonic:</label>
                 <select id="evaluationRubricMnemonic" required>
-                    <option value="USCDI_V3">USCDI_V3</option>
+                    <option value="Basic_VA_Lab">Basic_VA_Lab</option>
+                    <option value="Advanced_VA_Lab">Advanced_VA_Lab</option>
+                    <option value="USCDI_V31">USCDI_V31</option>
+                    <option value="USCDI_V2">USCDI_V2</option>
+                    <option value="VA_Laboratory">VA_Laboratory</option>
                 </select>
             </div>
             <div class="form-group">
-                <label for="dataProviderID">Data Provider ID:</label>
-                <input type="text" id="dataProviderID" required>
+                <label for="ContributorID">Data Provider ID:</label>
+                <input type="text" id="ContributorID" required>
             </div>
             <div class="form-group">
                 <label for="dataSourceID">Data Source ID:</label>
@@ -99,17 +103,16 @@
         // Initialize session IDs on page load
         document.addEventListener('DOMContentLoaded', function () {
             const sessionID = generateSessionID();
-            document.getElementById('dataProviderID').value = sessionID;
+            document.getElementById('ContributorID').value = sessionID;
             document.getElementById('dataSourceID').value = sessionID;
         });
 
         const COLUMN_MAP = {
-            0: 'UniqueID', 1: 'LongAccessionNumberUID', 2: 'LabChemTestSID', 3: 'LabChemTestName',
-            4: 'LabChemTestUrgencySID', 5: 'Urgency', 6: 'LabChemResultValue', 7: 'LabChemResultNumericValue',
-            8: 'TopographySID', 9: 'Topography', 10: 'AccessionInstitutionSID', 11: 'AccessioningInstitution',
-            12: 'OrderingInstitutionSID', 13: 'OrderingInstutionName', 14: 'CollectingInstitutionSID',
-            15: 'CollectingInstitutionName', 16: 'LOINCSID', 17: 'LOINC', 18: 'Units',
-            19: 'Abnormal', 20: 'RefHigh', 21: 'RefLow'
+            0: 'LongAccessionNumberUID', 1: 'LabChemTestSID', 2: 'LabChemTestName', 3: 'Performing Site',
+            4: 'LabChemTestUrgencySID', 5: 'Urgency', 6: 'LabChemSpecimenDateTime', 7: 'LabChemCompleteDateTime',
+            8: 'LabChemResultValue', 9: 'LabChemResultNumericValue', 10: 'CollectionSample', 11: 'TopographySID',
+            12: 'Topography', 13: 'LOINCSID', 14: 'LOINC',
+            15: 'Units', 16: 'Abnormal', 17: 'RefHigh', 18: 'RefLow'
         };
 
         function convertSpreadsheetToJSON() {
@@ -120,28 +123,40 @@
             }
             try {
                 const values = input.split('\t');
-                if (values.length < 22) {
-                    showStatus('Warning: Expected 22 columns, but found ' + values.length + '.', 'error');
+                if (values.length < 19) {
+                    showStatus('Warning: Expected 19 columns, but found ' + values.length + '.', 'error');
                 }
-                const unitsValue = values[18] || '';
+                const unitsValue = values[15] || '';
+                const abFlagValue = values[16] || '';
+                const resValue = values[8] || '';
                 const labResult = {
-                    test: { codings: [], text: values[3] || '' },
-                    referenceRange: {},
-                    resultValue: { text: values[6] || '', type: { text: 'PQ' } },
+                    test: { codings: []},
+                    testName: { text: values[2] || '' },
+                    performingSite: { text: values[3] || '' },
+                    specimenType: { text: values[12] || '' },
+                    abnormalFlag: { 
+                        codings: abFlagValue ? [{ code: abFlagValue, display: abFlagValue, system: 'AbFlag' }] : [],
+                        text: abFlagValue
+                    },
+                    referenceRange: { text: (values[18] || '') + ' - ' + (values[17] || '')},
+                    resultValue: { 
+                        codings: resValue ? [{ code: resValue, display: resValue, system: 'ResVal' }] : [],
+                        text: resValue
+                     },
                     resultUnit: {
                         codings: unitsValue ? [{ code: unitsValue, display: unitsValue, system: 'UCUM' }] : [],
                         text: unitsValue
                     }
                 };
-                if (values[17]) {
+                if (values[14]) {
                     labResult.test.codings.push({
-                        code: values[17], display: values[3] || '', system: '2.16.840.1.113883.6.1'
+                        code: values[14], display: values[2] || '', system: '2.16.840.1.113883.6.1'
                     });
                 }
-                if (values[21]) labResult.referenceRange.lowValue = values[21];
-                if (values[20]) labResult.referenceRange.highValue = values[20];
-                labResult.interpretation = values[19] ? {
-                    codings: [{ code: values[19], system: '2.16.840.1.113883.5.83' }], text: values[19]
+                if (values[18]) labResult.referenceRange.lowValue = values[18];
+                if (values[17]) labResult.referenceRange.highValue = values[17];
+                labResult.interpretation = values[16] ? {
+                    codings: [{ code: values[16], system: '2.16.840.1.113883.5.83' }], text: values[16]
                 } : {
                     codings: [{ code: 'N', system: '2.16.840.1.113883.5.83' }], text: 'N'
                 };
@@ -150,7 +165,7 @@
                     messageId: uniqueID, formatID: '', useCaseID: '',
                     patient: { labResults: [labResult], id: uniqueID },
                     dataSourceID: document.getElementById('dataSourceID').value,
-                    dataProviderID: document.getElementById('dataProviderID').value,
+                    ContributorID: document.getElementById('ContributorID').value,
                     messageID: uniqueID
                 };
                 document.getElementById('messageData').value = JSON.stringify(messageData, null, 2);
@@ -187,7 +202,7 @@
             }
             const messageID = messageDataParsed.messageID || messageDataParsed.messageId || '';
             return {
-                dataProviderID: document.getElementById('dataProviderID').value,
+                ContributorID: document.getElementById('ContributorID').value,
                 dataSourceID: document.getElementById('dataSourceID').value,
                 messageID: messageID,
                 piqiModelMnemonic: document.getElementById('piqiModelMnemonic').value,

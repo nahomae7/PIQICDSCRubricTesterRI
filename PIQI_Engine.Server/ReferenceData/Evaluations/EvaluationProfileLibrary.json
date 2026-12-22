@@ -1,6 +1,16 @@
 {
   "EvaluationProfileLibrary": [
     {
+      "name": "DIA_Basic_VA_Lab",
+      "mnemonic": "Basic_VA_Lab",
+      "filePath": "ReferenceData/Evaluations/DIA_Basic_VA_Lab.json"
+    },
+    {
+      "name": "DIA_Advanced_VA_Lab",
+      "mnemonic": "Advanced_VA_Lab",
+      "filePath": "ReferenceData/Evaluations/DIA_Advanced_VA_Lab.json"
+    },
+    {
       "name": "USCDI v3.1 Aligned Rubric",
       "mnemonic": "USCDI_V31",
       "filePath": "ReferenceData/Evaluations/USCDI_V31.json"

@@ -407,49 +407,80 @@ function formatDataClassResults(dataClassResults, auditedMessage) {
 function extractAssessmentItems(parsedMessage, dataPath) {
     const items = [];
 
-    if (!parsedMessage.patient || !dataPath || !parsedMessage.patient[dataPath]) {
+    if (!parsedMessage || !dataPath) {
         return items;
     }
 
-    const dataArray = parsedMessage.patient[dataPath];
+    const addAttributeAssessments = (attribute, fallbackName) => {
+        const assessmentItems = attribute
+            && attribute.attributeAudit
+            && attribute.attributeAudit.assessmentItems;
 
-    if (!Array.isArray(dataArray)) {
-        return items;
-    }
+        if (!Array.isArray(assessmentItems)) {
+            return;
+        }
 
-    dataArray.forEach(element => {
-        for (const key in element) {
-            if (element.hasOwnProperty(key) && element[key]) {
-                const attribute = element[key];
+        let displayValue = 'N/A';
+        if (attribute.data !== undefined && attribute.data !== null) {
+            const data = attribute.data;
+            if (typeof data === 'object') {
+                displayValue = data.text !== undefined && data.text !== null
+                    ? String(data.text)
+                    : JSON.stringify(data);
+            } else if (typeof data === 'string') {
+                displayValue = data.length > 100 ? data.substring(0, 100) + '...' : data;
+            } else {
+                displayValue = String(data);
+            }
+        }
 
-                if (attribute.attributeAudit && attribute.attributeAudit.assessmentItems) {
-                    const assessmentItems = attribute.attributeAudit.assessmentItems;
+        assessmentItems.forEach(item => {
+            items.push({
+                attributeName: item.attributeName || fallbackName,
+                attributeMnemonic: item.attributeMnemonic,
+                attributeValue: displayValue,
+                assessment: item.assessment,
+                status: item.status,
+                reason: item.reason,
+                effect: item.effect
+            });
+        });
+    };
 
-                    if (Array.isArray(assessmentItems)) {
-                        assessmentItems.forEach(item => {
-                            // Format the attribute value from the data element for display
-                            let displayValue = 'N/A';
-                            if (attribute.data !== undefined && attribute.data !== null) {
-                                if (typeof attribute.data === 'object') {
-                                    displayValue = JSON.stringify(attribute.data);
-                                } else if (typeof attribute.data === 'string') {
-                                    displayValue = attribute.data.length > 100 ? attribute.data.substring(0, 100) + '...' : attribute.data;
-                                } else {
-                                    displayValue = String(attribute.data);
-                                }
-                            }
-                            items.push({
-                                attributeName: item.attributeName || key,
-                                attributeMnemonic: item.attributeMnemonic,
-                                attributeValue: displayValue,
-                                assessment: item.assessment,
-                                status: item.status,
-                                reason: item.reason,
-                                effect: item.effect
-                            });
-                        });
-                    }
+    const auditedClasses = parsedMessage.root && parsedMessage.root.classes;
+    if (Array.isArray(auditedClasses)) {
+        const normalizeClassName = name => String(name || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+        const targetClassName = normalizeClassName(dataPath);
+
+        auditedClasses.forEach(dataClass => {
+            if (normalizeClassName(dataClass.className) !== targetClassName
+                || !Array.isArray(dataClass.elements)) {
+                return;
+            }
+
+            dataClass.elements.forEach(element => {
+                if (!Array.isArray(element.attributes)) {
+                    return;
                 }
+
+                element.attributes.forEach(attribute => {
+                    addAttributeAssessments(attribute, attribute.attributeName);
+                });
+            });
+        });
+
+        return items;
+    }
+
+    const legacyDataArray = parsedMessage.patient && parsedMessage.patient[dataPath];
+    if (!Array.isArray(legacyDataArray)) {
+        return items;
+    }
+
+    legacyDataArray.forEach(element => {
+        for (const key in element) {
+            if (Object.prototype.hasOwnProperty.call(element, key) && element[key]) {
+                addAttributeAssessments(element[key], key);
             }
         }
     });

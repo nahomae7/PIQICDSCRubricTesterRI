@@ -1,4 +1,4 @@
-import { DEFAULT_RUBRICS, RESOURCE_REGISTRY, STANDARD_USCDI_V3_CLASSES, esc } from './runtime.js';
+import { DEFAULT_RUBRICS, RESOURCE_REGISTRY, STANDARD_USCDI_V31_CLASSES, esc } from './runtime.js';
 
 export function renderEntities() {
   return '' +
@@ -15,7 +15,7 @@ export function renderEvaluations() {
 }
 
 export function renderClasses() {
-  return '<section class="view"><section class="card"><h2 class="section-title">Classes</h2><p class="section-sub">Class-level overview of structural PIQI categories.</p></section><section class="card table-wrap"><table class="table"><thead><tr><th>Class</th><th>Status</th></tr></thead><tbody>' + STANDARD_USCDI_V3_CLASSES.map(function (className) {
+  return '<section class="view"><section class="card"><h2 class="section-title">Classes</h2><p class="section-sub">Class-level overview of structural PIQI categories.</p></section><section class="card table-wrap"><table class="table"><thead><tr><th>Class</th><th>Status</th></tr></thead><tbody>' + STANDARD_USCDI_V31_CLASSES.map(function (className) {
     return '<tr><td>' + esc(className) + '</td><td><span class="badge warn">Structural</span></td></tr>';
   }).join('') + '</tbody></table></section></section>';
 }

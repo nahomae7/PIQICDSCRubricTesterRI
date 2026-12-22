@@ -1,5 +1,5 @@
 import {
-  STANDARD_USCDI_V3_CLASSES,
+  STANDARD_USCDI_V31_CLASSES,
   activeBatchRunSubmissions,
   activeSessionSources,
   activeSessionSubmissions,
@@ -22,7 +22,7 @@ export function classRowsFromResult(dataClassResults) {
     });
   });
 
-  return STANDARD_USCDI_V3_CLASSES.map(function (name) {
+  return STANDARD_USCDI_V31_CLASSES.map(function (name) {
     return map.get(name) || {
       dataClassName: name,
       score: null,
@@ -230,7 +230,7 @@ export function sourceFilterOptions() {
 
 export function aggregateClassRows(sources) {
   const map = new Map();
-  STANDARD_USCDI_V3_CLASSES.forEach(function (name) {
+  STANDARD_USCDI_V31_CLASSES.forEach(function (name) {
     map.set(name, { name: name, pass: null, critical: null, clean: null, score: null, rows: [] });
   });
   sources.forEach(function (source) {

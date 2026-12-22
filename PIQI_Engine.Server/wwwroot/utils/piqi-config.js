@@ -6,7 +6,9 @@ const PIQI_CONFIG = {
         "PAT_CLINICAL_V1"
     ],
     evaluationRubricMnemonics: [
-        "USCDI_V3",
+        "Basic_VA_Lab",
+        "Advanced_VA_Lab",
+        "USCDI_V31",
         "USCDI_V2",
         "VA_Laboratory"
     ]

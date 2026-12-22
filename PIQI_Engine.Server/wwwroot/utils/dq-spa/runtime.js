@@ -30,7 +30,7 @@ export const RESOURCE_REGISTRY = [
 ];
 
 export const DEFAULT_RUBRICS = [
-  { mnemonic: 'USCDI_V3', name: 'USCDI V3', status: 'Active', passThreshold: 70, description: 'United States Core Data for Interoperability version 3.', classCount: 13, ruleCount: null },
+  { mnemonic: 'USCDI_V31', name: 'USCDI V31', status: 'Active', passThreshold: 70, description: 'United States Core Data for Interoperability version 3.', classCount: 13, ruleCount: null },
   { mnemonic: 'USCDI_V2', name: 'USCDI V2', status: 'Active', passThreshold: 70, description: 'United States Core Data for Interoperability version 2.', classCount: 13, ruleCount: null },
   { mnemonic: 'HL7_FHIR_R4', name: 'HL7 FHIR R4', status: 'Reference', passThreshold: 70, description: 'FHIR R4 interoperability conformance and profile quality checks.', classCount: 13, ruleCount: null },
   { mnemonic: 'CUSTOM', name: 'Custom Rubric', status: 'Draft', passThreshold: 70, description: 'User-defined rubric profile for local quality governance.', classCount: 13, ruleCount: null }
@@ -50,7 +50,7 @@ window.MOCK_DATA_LAYER = window.MOCK_DATA_LAYER || {
   sources: [],
   submissions: [],
   rubrics: DEFAULT_RUBRICS.slice(),
-  classNames: STANDARD_USCDI_V3_CLASSES.slice(),
+  classNames: STANDARD_USCDI_V31_CLASSES.slice(),
   sessionId: null,
   sessionStartedAt: null,
   previewCorrelation: previewCorrelationEnabled(),
