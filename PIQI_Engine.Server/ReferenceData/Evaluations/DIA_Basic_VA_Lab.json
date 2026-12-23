@@ -33,8 +33,8 @@
       "description": "",
       "entity": "LAB_TEST",
       "samMnemonic": "CONCEPT_ISVALIDMEMBER",
-      "samNameOverride": "Lab Test is LOINC",
-      "failureNameOverride": "Lab Test not LOINC",
+      "samNameOverride": "Lab Test code is LOINC",
+      "failureNameOverride": "Lab Test code is not LOINC",
       "conditionalSam": null,
       "scoringEffect": "Scoring",
       "scoringWeight": 1,
@@ -42,7 +42,7 @@
       "samParameters": [
         {
           "samParameterMnemonic": "CODE_SYSTEM_CSV",
-          "parameterValue": "REGEN_LOINC",
+          "parameterValue": "SYM_REGEN_LOINC",
           "parameterValueTypeName": "Code System",
           "parameterName": "Code System CSV"
         }
@@ -86,20 +86,6 @@
     },
     {
       "sequence": 5,
-      "description": "Check if ref range has high and low values",
-      "entity": "LAB_REFRNG",
-      "samMnemonic": "RANGEVALUE_ISCOMPLETE",
-      "samNameOverride": "Ref Range has H and L",
-      "failureNameOverride": "Ref Range missing H and/or L",
-      "conditionalSam": "ATTR_ISPOPULATED",
-      "scoringEffect": "Scoring",
-      "scoringWeight": 1,
-      "criticalityIndicator": false,
-      "samParameters": [],
-      "conditionalSamParameters": []
-    },
-    {
-      "sequence": 6,
       "description": "Checks if specimen type is populated.",
       "entity": "LAB_SPECTYPE",
       "samMnemonic": "ATTR_ISPOPULATED",
@@ -113,105 +99,7 @@
       "conditionalSamParameters": []
     },
     {
-      "sequence": 7,
-      "description": "Checks if Abnormal Flag adheres to standard.",
-      "entity": "LAB_ABFLAG",
-      "samMnemonic": "ATTR_INEXTERNALLIST",
-      "samNameOverride": "Abnormal Flag adheres to standard.",
-      "failureNameOverride": "Abnormal Flag doesn't adhere to standard.",
-      "conditionalSam": "ATTR_ISPOPULATED",
-      "scoringEffect": "Scoring",
-      "scoringWeight": 1,
-      "criticalityIndicator": false,
-      "samParameters": [
-        {
-          "samParameterMnemonic": "EXTERNAL_LIST_MNEMONIC",
-          "parameterName": "External List  Mnemonic",
-          "parameterValueTypeName": "Content Set",
-          "parameterValue": "AbFlag"
-        }
-      ],
-      "conditionalSamParameters": []
-    },
-    {
-      "sequence": 8,
-      "description": "Checks if QUAL Result Value adheres to standard.",
-      "entity": "LAB_RESVALUE",
-      "samMnemonic": "ATTR_INEXTERNALLIST",
-      "samNameOverride": "Valid QUAL Result Value",
-      "failureNameOverride": "Invalid QUAL Result Value",
-      "conditionalSam": "ATTR_ISPOPULATED",
-      "scoringEffect": "Scoring",
-      "scoringWeight": 1,
-      "criticalityIndicator": false,
-      "samParameters": [
-        {
-          "samParameterMnemonic": "EXTERNAL_LIST_MNEMONIC",
-          "parameterName": "External List  Mnemonic",
-          "parameterValueTypeName": "Content Set",
-          "parameterValue": "ResVal"
-        }
-      ],
-      "conditionalSamParameters": []
-    },
-    {
-      "sequence": 9,
-      "description": "New criterion description",
-      "entity": "LAB_DEVICEID",
-      "samMnemonic": "ATTR_ISPOPULATED",
-      "samNameOverride": "Device ID is populated",
-      "failureNameOverride": "Device ID is not populated",
-      "conditionalSam": null,
-      "scoringEffect": "Scoring",
-      "scoringWeight": 1,
-      "criticalityIndicator": false,
-      "samParameters": [],
-      "conditionalSamParameters": []
-    },
-    {
-      "sequence": 10,
-      "description": "",
-      "entity": "LAB_TEST",
-      "samMnemonic": "CONCEPT_HASCODE",
-      "samNameOverride": "LOINC Code is populated",
-      "failureNameOverride": "LOINC Code is not populated",
-      "conditionalSam": null,
-      "scoringEffect": "Scoring",
-      "scoringWeight": 1,
-      "criticalityIndicator": false,
-      "samParameters": [],
-      "conditionalSamParameters": []
-    },
-    {
-      "sequence": 11,
-      "description": "Checks if QUANT Result Value is numeric.",
-      "entity": "LAB_RESVALUE",
-      "samMnemonic": "ATTR_ISNUMERIC",
-      "samNameOverride": "Valid QUANT Result Value",
-      "failureNameOverride": "Invalid QUANT Result Value",
-      "conditionalSam": null,
-      "scoringEffect": "Scoring",
-      "scoringWeight": 1,
-      "criticalityIndicator": false,
-      "samParameters": [],
-      "conditionalSamParameters": []
-    },
-    {
-      "sequence": 12,
-      "description": "Checks if lab result has a test name populated.",
-      "entity": "LAB_TESTNAME",
-      "samMnemonic": "ATTR_ISPOPULATED",
-      "samNameOverride": "Test Name is populated",
-      "failureNameOverride": "Test Name is unpopulated",
-      "conditionalSam": null,
-      "scoringEffect": "Scoring",
-      "scoringWeight": 1,
-      "criticalityIndicator": false,
-      "samParameters": [],
-      "conditionalSamParameters": []
-    },
-    {
-      "sequence": 13,
+      "sequence": 6,
       "description": "Checks if result value is populated.",
       "entity": "LAB_RESVALUE",
       "samMnemonic": "ATTR_ISPOPULATED",
@@ -222,6 +110,33 @@
       "scoringWeight": 1,
       "criticalityIndicator": false,
       "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 7,
+      "description": "",
+      "entity": "LAB_ELEMENT",
+      "samMnemonic": "ELEMENT_DATES_OCCUR_IN_PROPER_SEQUENCE",
+      "samNameOverride": "Dates are in proper sequence",
+      "failureNameOverride": "Dates DONT occur in proper sequence",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [
+        {
+          "samParameterMnemonic": "DATE2",
+          "parameterValue": "LAB_PERFDT",
+          "parameterValueTypeName": "Model Attribute",
+          "parameterName": "Date2"
+        },
+        {
+          "samParameterMnemonic": "DATE1",
+          "parameterValue": "LAB_SPECCOLLDT",
+          "parameterValueTypeName": "Model Attribute",
+          "parameterName": "Date1"
+        }
+      ],
       "conditionalSamParameters": []
     }
   ]

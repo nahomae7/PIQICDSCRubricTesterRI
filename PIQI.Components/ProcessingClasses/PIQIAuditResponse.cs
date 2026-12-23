@@ -601,6 +601,11 @@ namespace PIQI.Components.Models
         public string Reason { get; }
 
         /// <summary>
+        /// Gets the values associated with the assessment, when its criterion defines DATE1 and DATE2 parameters.
+        /// </summary>
+        public string? AssessmentValue { get; }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="PIQIAuditDataElementAuditAssessmentItem"/> class.
         /// </summary>
         /// <param name="elementMnemonic">The element mnemonic.</param>
@@ -609,7 +614,8 @@ namespace PIQI.Components.Models
         /// <param name="effect">The impact or effect.</param>
         /// <param name="status">The assessment status.</param>
         /// <param name="reason">The reason for the result.</param>
-        public PIQIAuditDataElementAuditAssessmentItem(string elementMnemonic, string elementName, string assessment, string effect, string status, string reason)
+        /// <param name="assessmentValue">The values associated with the assessment, when available.</param>
+        public PIQIAuditDataElementAuditAssessmentItem(string elementMnemonic, string elementName, string assessment, string effect, string status, string reason, string? assessmentValue)
         {
             ElementMnemonic = elementMnemonic;
             ElementName = elementName;
@@ -617,6 +623,7 @@ namespace PIQI.Components.Models
             Effect = effect;
             Status = status;
             Reason = reason;
+            AssessmentValue = assessmentValue;
         }
     }
 

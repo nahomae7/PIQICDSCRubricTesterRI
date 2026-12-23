@@ -1,0 +1,46 @@
+{
+  "name": "Date_Check_Rubric",
+  "mnemonic": "Date_Check",
+  "tenantUid": "00000000-0000-0000-0000-000000000000",
+  "description": "",
+  "version": 1,
+  "authorityName": "",
+  "model": {
+    "name": "Patient Clinical Model 1.0",
+    "mnemonic": "PAT_CLINICAL_V1",
+    "version": 1
+  },
+  "source": {
+    "name": "PIQI Alliance",
+    "mnemonic": "PIQI.ALLIANCE"
+  },
+  "criteria": [
+    {
+      "sequence": 1,
+      "description": "",
+      "entity": "LAB_ELEMENT",
+      "samMnemonic": "ELEMENT_DATES_OCCUR_IN_PROPER_SEQUENCE",
+      "samNameOverride": "Dates are in proper sequence",
+      "failureNameOverride": "Dates DONT occur in proper sequence",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [
+        {
+          "samParameterMnemonic": "DATE2",
+          "parameterValue": "LAB_PERFDT",
+          "parameterValueTypeName": "Model Attribute",
+          "parameterName": "Date2"
+        },
+        {
+          "samParameterMnemonic": "DATE1",
+          "parameterValue": "LAB_SPECCOLLDT",
+          "parameterValueTypeName": "Model Attribute",
+          "parameterName": "Date1"
+        }
+      ],
+      "conditionalSamParameters": []
+    }
+  ]
+}

@@ -130,10 +130,12 @@
                 const abFlagValue = values[16] || '';
                 const resValue = values[8] || '';
                 const labResult = {
-                    test: { codings: []},
-                    testName: { text: values[2] || '' },
-                    performingSite: { text: values[3] || '' },
-                    specimenType: { text: values[12] || '' },
+                    performedTest: { codings: []},
+                    testName: values[2] || '' ,
+                    performingSite: values[3] || '' ,
+                    specimenType: values[12] || '' ,
+                    specimenCollectionDateTime: values[6] || '',
+                    performedDateTime: values[7] || '',
                     abnormalFlag: { 
                         codings: abFlagValue ? [{ code: abFlagValue, display: abFlagValue, system: 'AbFlag' }] : [],
                         text: abFlagValue
@@ -149,8 +151,8 @@
                     }
                 };
                 if (values[14]) {
-                    labResult.test.codings.push({
-                        code: values[14], display: values[2] || '', system: '2.16.840.1.113883.6.1'
+                    labResult.performedTest.codings.push({
+                        code: values[14], display: values[14] || '', system: '2.16.840.1.113883.6.1'
                     });
                 }
                 if (values[18]) labResult.referenceRange.lowValue = values[18];

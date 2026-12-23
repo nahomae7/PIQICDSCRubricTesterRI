@@ -1,6 +1,11 @@
 {
   "EvaluationProfileLibrary": [
     {
+      "name": "Date_Check_Rubric",
+      "mnemonic": "Date_Check",
+      "filePath": "ReferenceData/Evaluations/Date_Check.json"
+    },
+    {
       "name": "DIA_Basic_VA_Lab",
       "mnemonic": "Basic_VA_Lab",
       "filePath": "ReferenceData/Evaluations/DIA_Basic_VA_Lab.json"

@@ -475,8 +475,36 @@
                 result.SamDisplayName,
                 effect,
                 result.EvalSkipped ? "Skipped" : (result.EvalPassed ? "Passed" : "Failed"),
-                result.Reason ?? ""
+                result.Reason ?? "",
+                Audit_GetElementAssessmentValue(result)
             );
+        }
+
+        private static string? Audit_GetElementAssessmentValue(EvaluationResult result)
+        {
+            string? date1Mnemonic = result.Criterion.SAMParameters
+                .FirstOrDefault(parameter => string.Equals(parameter.SamParameterMnemonic, "DATE1", StringComparison.OrdinalIgnoreCase))
+                ?.ParameterValue;
+            string? date2Mnemonic = result.Criterion.SAMParameters
+                .FirstOrDefault(parameter => string.Equals(parameter.SamParameterMnemonic, "DATE2", StringComparison.OrdinalIgnoreCase))
+                ?.ParameterValue;
+
+            if (string.IsNullOrWhiteSpace(date1Mnemonic) || string.IsNullOrWhiteSpace(date2Mnemonic))
+                return null;
+
+            EvaluationItem element = result.EvaluationItem;
+            if (element.ElementSequence == null)
+                return null;
+
+            string? date1Value = element
+                .GetChildItem($"{date1Mnemonic}|{element.ElementSequence}")
+                ?.MessageItem?.MessageData?.Text;
+            string? date2Value = element
+                .GetChildItem($"{date2Mnemonic}|{element.ElementSequence}")
+                ?.MessageItem?.MessageData?.Text;
+
+            return $"{(string.IsNullOrWhiteSpace(date1Value) ? "N/A" : date1Value)} - "
+                + $"{(string.IsNullOrWhiteSpace(date2Value) ? "N/A" : date2Value)}";
         }
 
         #endregion

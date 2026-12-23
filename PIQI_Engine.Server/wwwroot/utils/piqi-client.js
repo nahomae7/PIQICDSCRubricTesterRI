@@ -360,7 +360,7 @@ function formatDataClassResults(dataClassResults, auditedMessage) {
             html += '<table class="assessment-table">';
             html += '<thead>';
             html += '<tr>';
-            html += '<th>Attribute</th>';
+            html += '<th>Class / Element / Attribute</th>';
             html += '<th>Value</th>';
             html += '<th>Assessment</th>';
             html += '<th>Status</th>';
@@ -411,14 +411,28 @@ function extractAssessmentItems(parsedMessage, dataPath) {
         return items;
     }
 
+    const addAssessmentItems = (assessmentItems, fallbackName, displayValue = 'N/A') => {
+        if (!Array.isArray(assessmentItems)) {
+            return;
+        }
+
+        assessmentItems.forEach(item => {
+            items.push({
+                attributeName: item.attributeName || item.elementName || item.className || fallbackName,
+                attributeMnemonic: item.attributeMnemonic || item.elementMnemonic || item.classMnemonic,
+                attributeValue: item.assessmentValue || displayValue,
+                assessment: item.assessment,
+                status: item.status,
+                reason: item.reason,
+                effect: item.effect
+            });
+        });
+    };
+
     const addAttributeAssessments = (attribute, fallbackName) => {
         const assessmentItems = attribute
             && attribute.attributeAudit
             && attribute.attributeAudit.assessmentItems;
-
-        if (!Array.isArray(assessmentItems)) {
-            return;
-        }
 
         let displayValue = 'N/A';
         if (attribute.data !== undefined && attribute.data !== null) {
@@ -434,17 +448,7 @@ function extractAssessmentItems(parsedMessage, dataPath) {
             }
         }
 
-        assessmentItems.forEach(item => {
-            items.push({
-                attributeName: item.attributeName || fallbackName,
-                attributeMnemonic: item.attributeMnemonic,
-                attributeValue: displayValue,
-                assessment: item.assessment,
-                status: item.status,
-                reason: item.reason,
-                effect: item.effect
-            });
-        });
+        addAssessmentItems(assessmentItems, fallbackName, displayValue);
     };
 
     const auditedClasses = parsedMessage.root && parsedMessage.root.classes;
@@ -453,20 +457,29 @@ function extractAssessmentItems(parsedMessage, dataPath) {
         const targetClassName = normalizeClassName(dataPath);
 
         auditedClasses.forEach(dataClass => {
-            if (normalizeClassName(dataClass.className) !== targetClassName
-                || !Array.isArray(dataClass.elements)) {
+            if (normalizeClassName(dataClass.className) !== targetClassName) {
                 return;
             }
 
-            dataClass.elements.forEach(element => {
-                if (!Array.isArray(element.attributes)) {
-                    return;
-                }
+            addAssessmentItems(
+                dataClass.classAudit && dataClass.classAudit.assessmentItems,
+                dataClass.className
+            );
 
-                element.attributes.forEach(attribute => {
-                    addAttributeAssessments(attribute, attribute.attributeName);
+            if (Array.isArray(dataClass.elements)) {
+                dataClass.elements.forEach(element => {
+                    addAssessmentItems(
+                        element.elementAudit && element.elementAudit.assessmentItems,
+                        'Element'
+                    );
+
+                    if (Array.isArray(element.attributes)) {
+                        element.attributes.forEach(attribute => {
+                            addAttributeAssessments(attribute, attribute.attributeName);
+                        });
+                    }
                 });
-            });
+            }
         });
 
         return items;
