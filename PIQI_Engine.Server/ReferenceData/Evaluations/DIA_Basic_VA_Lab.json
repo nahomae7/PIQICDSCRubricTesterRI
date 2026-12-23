@@ -138,6 +138,48 @@
         }
       ],
       "conditionalSamParameters": []
+    },
+      {
+      "sequence": 8,
+      "description": "Checks if collection sample is populated.",
+      "entity": "LAB_COLLSAMPLE",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "Collection Sample is populated",
+      "failureNameOverride": "Collection Sample is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 9,
+      "description": "Checks if LabChemSpecimenDateTime is populated.",
+      "entity": "LAB_SPECCOLLDT",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "SpecimenDateTime is populated",
+      "failureNameOverride": "SpecimenDateTime is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 10,
+      "description": "Checks if LabChemCompleteDateTime is populated.",
+      "entity": "LAB_PERFDT",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "CompleteDateTime is populated",
+      "failureNameOverride": "CompleteDateTime is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
     }
   ]
 }
