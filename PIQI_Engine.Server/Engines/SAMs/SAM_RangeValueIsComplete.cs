@@ -1,12 +1,12 @@
 ﻿using PIQI.Components.SAMs;
 using PIQI.Components.Models;
 using PIQI.Components.Services;
+using System.Globalization;
 
 namespace PIQI_Engine.Server.Engines.SAMs
 {
     /// <summary>
-    /// SAM that checks if a <see cref="ReferenceRange"/> value is complete.
-    /// Returns <c>Succeeded</c> if the range is complete, <c>Failed</c> otherwise.
+    /// SAM that checks if a <see cref="ReferenceRange"/> has numeric bounds in ascending order.
     /// </summary>
     public class SAM_RangeValueIsComplete : SAMBase
     {
@@ -21,7 +21,8 @@ namespace PIQI_Engine.Server.Engines.SAMs
             : base(sam, samService) { }
 
         /// <summary>
-        /// Evaluates whether the <see cref="Value"/> contained in the request is a complete <see cref="ReferenceRange"/>.
+        /// Evaluates whether both bounds of the <see cref="ReferenceRange"/> are numeric and the high bound
+        /// is greater than the low bound.
         /// </summary>
         /// <param name="request">
         /// The <see cref="PIQISAMRequest"/> containing:
@@ -39,8 +40,8 @@ namespace PIQI_Engine.Server.Engines.SAMs
         /// A <see cref="Task{PIQISAMResponse}"/> representing the asynchronous operation.
         /// The response indicates:
         /// <list type="bullet">
-        ///   <item><c>Succeeded</c> if the <see cref="ReferenceRange"/> is complete.</item>
-        ///   <item><c>Failed</c> if the <see cref="ReferenceRange"/> is incomplete.</item>
+        ///   <item><c>Succeeded</c> if both bounds are numeric and the high bound is greater than the low bound.</item>
+        ///   <item><c>Failed</c> if either bound is not numeric or the range is not strictly ascending.</item>
         ///   <item><c>Errored</c> if the message data is not a <see cref="ReferenceRange"/> or another exception occurs.</item>
         /// </list>
         /// </returns>
@@ -65,8 +66,10 @@ namespace PIQI_Engine.Server.Engines.SAMs
                 // Cast data as reference range
                 ReferenceRange rr = (ReferenceRange)data;
 
-                // Evaluate
-                passed = rr.IsComplete;
+                // Both bounds must be numeric, and the range must be strictly ascending.
+                passed = decimal.TryParse(rr.LowValue, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal lowValue)
+                    && decimal.TryParse(rr.HighValue, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal highValue)
+                    && highValue > lowValue;
 
                 // Update result
                 result.Done(passed);

@@ -180,6 +180,34 @@
       "criticalityIndicator": false,
       "samParameters": [],
       "conditionalSamParameters": []
+    },
+    {
+      "sequence": 11,
+      "description": "Checks if Urgency is populated.",
+      "entity": "LAB_URGENCY",
+      "samMnemonic": "ATTR_ISPOPULATED",
+      "samNameOverride": "Urgency is populated",
+      "failureNameOverride": "Urgency is not populated",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
+    },
+    {
+      "sequence": 12,
+      "description": "Checks if Reference Range is valid for a QUANT test.",
+      "entity": "LAB_REFRNG",
+      "samMnemonic": "RANGEVALUE_ISCOMPLETE",
+      "samNameOverride": "Valid QUANT Ref Range",
+      "failureNameOverride": "Invalid QUANT Ref Range",
+      "conditionalSam": null,
+      "scoringEffect": "Scoring",
+      "scoringWeight": 1,
+      "criticalityIndicator": false,
+      "samParameters": [],
+      "conditionalSamParameters": []
     }
   ]
 }
