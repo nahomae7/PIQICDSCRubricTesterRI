@@ -112,7 +112,7 @@
             4: 'LabChemTestUrgencySID', 5: 'Urgency', 6: 'LabChemSpecimenDateTime', 7: 'LabChemCompleteDateTime',
             8: 'LabChemResultValue', 9: 'LabChemResultNumericValue', 10: 'CollectionSample', 11: 'TopographySID',
             12: 'Topography', 13: 'LOINCSID', 14: 'LOINC',
-            15: 'Units', 16: 'Abnormal', 17: 'RefHigh', 18: 'RefLow'
+            15: 'Units', 16: 'Abnormal', 17: 'RefHigh', 18: 'RefLow', 19: DeviceID
         };
 
         function convertSpreadsheetToJSON() {
@@ -138,6 +138,7 @@
                     specimenCollectionDateTime: values[6] || '',
                     performedDateTime: values[7] || '',
                     urgency: values[5] || '',
+                    deviceID: values[19] || '',
                     abnormalFlag: { 
                         codings: abFlagValue ? [{ code: abFlagValue, display: abFlagValue, system: 'AbFlag' }] : [],
                         text: abFlagValue
